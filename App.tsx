@@ -1,45 +1,44 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { View, Text, Image, Button, StyleSheet } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+export default function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <View style={styles.container}>
+        <Image
+          source={{
+            uri: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEBIQEBAVFRAWEBIPFRUVFRAWERUVFREXGBUVFxUYHiggGBolHRcWITUiJSktLi4uFyAzODMtOCgtLisBCgoKDg0OGhAQGisfHyEtLS03LTAtLisrLTctLTA1Ni0tLS0tLS4rLS0rNy0rLSstLS0tLS01LS0tLTctLS0tK//AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAQUBAQAAAAAAAAAAAAAABwECAwQGBQj/xABFEAACAQIDBAYFCgUCBQUAAAABAgADEQQhMQUSQVEGBxNhcYEiMlWRkxQXI0JSgqGxwdJictHh8AiSJEOi0/EVFjNFlP/EABoBAQEBAQEBAQAAAAAAAAAAAAABAgMEBQb/xAAjEQEAAgICAgICAwAAAAAAAAAAAQIDEQQSMUETISKhUXHw/9oADAMBAAIRAxEAPwCcYiICIiAiIgIiICImrtPaFLD0Xr16i06KLvM7aAfqToAMySAIG1PEx/S7AUXNOrjqC1BkVNRN4eIBuPOQb0860cRjWajhS9DB33bKbV6w5uwzUH7A8ydByGzMKpNm9UahbW0va+l/yGZIk21FX1jgtp0KtPtaNenUpjV0dGUeJBynjbX6ebOw7blXFoX+zT3qrDx3Ad3znzhi9thAaeGAQHVlvnb7JOZ/mPlbU+VSfO553ja9X1zsbbFDFU+2w1ValO9ri4IPJlOanuIm/PmPon04fZ7l6KBt5dx0YsFcA3BNtCM7HPU856b9am1Kj9p29OlTB9VadMUvC7hmY9wPlG4Tq+iYkOUuupi1NfkqkDdFRt5hvH6xRbeiOVyZLmCxaVaaVaTBqbqGVhoQZUmNM8REIREQEREBERAREQEREBERAREQEREBERAsq1FVS7MFVQWZiQFAAuSSdABPmfrO6dvtKv2dIkYGmx7Jcx2hGXbOD+AOgPMmdz19dLyiLsug3p1FFTEEHMU7+hS+9Yk9wHBpBbvYWGnE8/7SS1DZo5tuJqdW7uNuUy4nFi3Z0/UGRP2v7X9+vK2pv7q7o9Zs27hwH+frLFkVkBmQX8B38f1Mwdpy951/tKF+ZkVsioBoLnmdPd/W8q1Uk5m50/sOQmqKl8hMlwNTBtt0qlpIXV509xVCtRwiAVaT1VpCkbAKajgXVgLqbm+eWZykZBie4fjNzC1GQb6hss7gMc/ESwS+xonxpXxzVKna1KjNVLb2+5Ja97+s2ckrq86zq+FqJQx1Rq2DY7vaOWarQv8AW3jcug4gkkDMabpu2er6BiW03DAMpBUgEEG4IOhB4iXSskREBERAREQEREBERAREQEREBNXauPTD0KuIqm1OlSeqx47qKSbczlpNqRr1546p8jo4DDqXr4zECmEUEsyUrO1vvdnfhYmB8/bc2tUxOIrYqqfpK1Rqjcd0H1UHcBYeAE80G57tTL6q2tnfK/dqRMa8ZGlzVM89ZQsTK009/wCQ5zIBfTT/ADMwLAnfLxTAzOXeZXeA0zPPh5CWk8TnIq4ONAf1MuW3iZh3h/4le15WEDcSo3DKbOGxW6wZqjZG+RN55RqczK06ueULtvY/s1dezDKHXes1jb0iMiOGWhltN93P6vEcPEcpbUG9k+lrAgZr4cx3THTuCUbUe4jgfC35wJ/6j+lHaUm2dVa70l7SgTqaNwCn3SRbuYAerJUnyh1ebVbD7QwlRTpiadI56pVbs2vz9Fz5z6vlhiSIiVCIiAiIgIiICIiAiIgIiICab7MpnEDEst6q0jRQmxCKzXfd5FvRBPJR333IgfFe0sI1Kq9F/Wpu9FvFHZT+U1gOE6nrPsdrY1lAAOJqZAWG8rbrHxO7f705YH/PKRpcx4e/9BMq0HbhYT1+jWxTVvUIyuQPLU++dXS2PSTJ3UHkSo/OebJnis6h7cPEm9e1p04Wls1jrfyE3KWxSfqzvqFDDr/zKQ8XT9TPUwGGpVLmm6OAbHcZWt3G2k4W5F/4euvFxQjmj0ev9Qe6ergOi4J9QeQF5IpwtCmu/UKKtwN52VVudBc5TNQxmG+rXo+VSl+hmPkvZrWKviHK/wDsunUplXW1wQDxBtqDzkV7RwD0K1ShUHpo26e/kw7iLHzn0RSxVImy1UJ5B0J9wM4HrX2BvIMZTHpIN2p3pfI+R/AzrgvNZ1Ptw5NPkjtHmEcUnuLcRFY5K3EHcPgblfxDe8TWpPYzO2jfzKfzntfOdP1X7BqYzaVFUU9nTrUsRWf6qpTYNY97EBR430Bn1ZIY/wBOmzSq43EfVb5PRB/iCtUceQqJ75M81DEkREIREQEREBERAREQEREBERAQYnC9Zm3XpIuHpmxZS7ka7t7AfgZjJeKV3LrhxTkvFYQt1p7JqDaeNqU036DVe3V0synepqagy77j7s4UjgM+A556SSxUdjvE5cp5eydj0jtRl3bKqtXVR6u8Ny2XL0ibdwnnpyd73Hh7c/B+PrqfM6UxeMemi4HBKTVVQlWqNENvSUNoGve54cM9PKHROqfSd1uczkWz8eMkFMPUq1vk+HVA9u0qVHF0pKWIB3BbfdiGsL/VJM4rbu36tLEPSw+JZ0puaRd6dCzspsxVVT0VuCBmSdctJjH8kx+GodMs8ettZd2/rxH7a1HohUYgdrTA4khr+7jJI6N7Pp4aitKnnnvMxtd2OrH8rcAJx2y9tmuGLUwGVgC6Bgjb193eU+ox3TxINrZZX6fZ1c5Tjmvk31u9OHBg6/Ji9uh2ng6deg9CqLo62PMHUMDwINj5SL8R1e1VYgV6RW+RIcMR3rbL3yTQ/ozkuk+3moKzJTDkMtO7X7MOykgG3rGwJsOGpFxeYsl4nrRL4MUxN8viHPfN9WtdatMnlusPxnt7E23Xw3/BbVRjh3+jSu3pKt8t1n4p3nNfDTw9l9MqpqA4nF1Ep30o0qGQ4kFlYk6WBGf2l1kntQrUKiUsQ6V6NYHscQq7m8Qpbs6tPMbxQFgRkd05Cei0ZNfnqYeSlsE21i3Wf1P7Qj0l2Q2ExVSgdA10PNDmp/TxEu2bsmvXB+T0WqEWZt22VyQt7890ztut3Al62D7NC1V1qJYDNrPTCj3uffPc2HsSrgaCqjgubPVFsi+6BYHiAAB5X4zd8/WkT7c8fF+TLNY+o/30ljoJsJcFgKGHBBYIHqMLENUbNiDxA0HconvzjehG1y9kbRgbDkwnZTtiyReu4eXPinHeayRETo5EREBERAREQEREBERAREQEjDrLwpOJvwNFSPIkH/O+SfPJ6RbEXFUwt92otyjWvYnUEcVOXuE456Temoeji5YxZItKEVw+UwYTZ1RdopWC3pNQdGbLJraH3LOq2jsbE0mIfB1GP2qSNVQ94KA5eIB7phwwcZVKVSmxubVEdGIvqAwBt3z50dqb3D7V7VyRGp97V2ZilpPUyALlWv3gWsT/AJxkbdIOhmJGIdqFNqlJ3aohSxI3mJ3WW9wRe19D+AkarQBMz4elbibTePPan04ZeLTJPbepeD0Q6MthMJiWxVu2rqqLTurFQlypNrjeLG+Wm6M73A2cBhTfSdClATGirvWmMl5vO5dsFYxVmtWSnh/RnP8ASzYBxWE7GnYV0rGuoNgKmRBFzxKkWJ4qAbDMdhQ0llfDA8JaTNJ3DF9XrNLIW2V0AxtWqKbUmpoTZqjhQqjiRY3c8gvHiBnJzx70zSp0FAIQpbjuimLLnz/vNNMN3mZqdECdrZ7WjTzV49KW7b8Oc2zsmrV2ngaqp9BSSo7vlYE6DvJIX8Z0GJo5G82WJtkrMeSqzMfBVzMpQpVKhsuGrX/ipug/3OAJztu2odazFdyp0QwpFZP5i3lYmSDPM2LsvshvNY1CLG2ijkOfjPTnt4+OaU1L53KyxkybgiInd5iIiAiIgIiICIiAiIgIiICIiAnidLtmdthmIH0lP6ROeXrL5jhzAntxM2rFo1LVLTW0Wj0hZ6nGZKNeeh002ScPWJUfRPd05D7SeX5ETm0rT5F6zWdS/QY7ResTDoUxGU8nF4qor3Vbgyj1XUAhd5Oa5keUy4bGI3EX5cZNtxGvt6eysa7W3lsPxnqs4nkpWVRqPeJeK7nRTu8zl7hxmolytXc7ekakK80w839k4U1qgQaaseSjX+nnN13M6hyvqsbl03RnCbtM1SPSfTuUae85+6e1LUUAAAWAAAHIDSXT6da9Y0+Pe3a0yRETTBERAREQEREBERAREQEREBERAREQE57pR00wOAsMVXAqEbwpKC9YjOx3FzUZHM2GWs3+km1RhcHiMU1j2VF6oBNgzBTur5mw858jY3GVK1R61Zy9V2Lu7asx1P8AbQDKFiEr9L+ufDV6LUKeAqsDmr1alOmUYaMAge/hcZEzncBtdKqh0PiPrKeREj+ql5XZrMtana/rqDa+a7wuPC04ZsMXjft6+NyJxT18xKWcFjuF56VMhuR8QD+c4jFO9M3Q7ynMeEyYbpC66ifO6T6fZ3CRsOLDKw8AB+UpVrzjKfS1yLCnn4mbuBqYmuc/QTmBn5Xk1MM9PcvW2jtinRQ1KrhVHvJ5AcT3TS6L9c1CjvU6mBexYntEqI1Rhc7oKMABYfxHjI36b03GOqUyWKqE3LkkANTUki/M3nn4ahu58ec+hx8MVjt7fK5OabzNI+oh9S9Gen+AxzCnRrbtYi4o1RuVDley/Vc6+qTOonx4jWIIJBBDAgkEEG4IIzBB4z6e6udutjNm4evUN6oBo1TlcvTYqWIGhYANb+Kep4ph0sREiEREBERAREQEREBERAREQEREBETy+lG0Dh8DisQvrUsNWqr/ADLTJUe8CBBfXJ00bF4lsHRb/hKDlTb/AJtZSQzHmqn0QOYJzuLRqwgHvlYaWXlPzmTdlpSBt0NpVRkTvDv19/8AWblPaS/WQ+RB/O08lAOLKo5te2fgCfwlzXBIOoJHAjI8xrOc4qT6d68nJX26XB7eoJn2LseV0A99zMuM6bYhl3aKpRXS49Op/uYWH+2crvTKVyyZTnYgE3U8jcW56EjKSMGOJ8NW5WW0amWSpVZmLOxZjmWYlmPmZS8sEyCdnnVUTrurrpe2zsUGYn5JUIWumoA0FUD7S/iLjlbkryoaUfYasCAQbgi4I0I5ys5Pqqx5rbIwjNqtNqB5/Q1Gprf7qg+c6yZYIiICIiAiIgIiICIiAiIgIiICeL0vxOETB1lx9ZaeHqU3osSbMQykEIBcs9tAAT3Th+nnW3Tw7PhsAq1a63VqzZ0KbcQoBvUYeQHM2IkJ7X2rXxVU1sVWerVOW850HJVGSDuUAQunl47dSo603NSkHYJUKlC6g+ixQ+qSOExrVE2HSYXoiFXAy+81dwjQyorniIFuKmyEM06rgkeM3FrLzgUcG0xYLVvL9ZkeqLazBhqgBN4HoCXTXFcn1V9+kqEJ1PkMhKq96wGplFqk6DzP5y9KQHCZFED6Z6squBGApUMDiRWWmpLk3WrvuxZ2emfSS7E2B4WsTrOtnyFgcXUpVFq0ajU6qm6ujFWHmOHdoZLvQrrfuVobTAGijEqAF8ayDJf5lyzzAAJjTMwmCJajggMpBBAIIzBB0IPES6RCIiAiIgIiICIiAiIgJG/XN0zOEw3ySg9sViFNyDZqVE3DOOIZjdVP8xGazvdr7Sp4ahVxNZt2lSRqjHjYDQDiToBxJE+Teke26uMxVXF1vXqNfdvcIoySmO5RYd+Z4wsPPQ8JdeYLy7elVkJlDKAxAtImNlmUy1oGrVQXHjMwojlMVX1l8f1E2hIjCaQ5SmHUb7DumV5iof8AyH+X+kK3FEuEtEulVdF5bKwLwZdeYbyqtAmvqS6X7w/9Mrt6SgthiTmUFy9H7o9Ifw3GQUSXZ8hYHFvSqJWpMVqo61EYcGU3B7x3cdJ9SdEdvpjsHSxSZFls6/YqLk6eAOh4gg8YlmYezERIhERAREQEREBESjEAXJsBmTwgQ1/qB6R2FHZtNtQMVWtyBIpIfMM1v4VkKkz1ul22jjMdicWTlUqsU7qS+jSFue4q+d54xhqFCZZvS5phYwNlWl4MwIZlBgXS1pWUaUar+svjNsTJg66qtVWphi67qsd26HPMXHeNOUsEkC15r0PXPh/SbLTNSrL2PZ9mA/ab/aejcizejpfiOPCBaJdLRKyqrKmWiDAtdpVGmvVfO3nLqbQjcUyTeo/pD2OMbBOfosSCychWRb/9SAj7iCRajTcwOLelUp1qZtUp1EqoeG8jBlv3XAhX1/E1NlY9MRQo4in6lWklZednUML9+c25GCIiAiIgIiICcj1rbX+TbIxTg2d0+TJnY3rHcJB5hSzfdnXSGP8AUVtP0cHhAdWqYphy3R2dP379T3QIUiIhpjea7mbLzVqQjNTMziX4/Z7UGpq318PRxCnmtWmG/AkjymNYWF0rKSsCsqJSVlFYiVgIiIVWGgTZ2bgGr16WHTJqjhAeXM+QBPlA8VnuTM1MzVSbNORltIZmQzXQzMplafQvUdtXtdmmgx9LD1np5nPcf6RD4XZlH8kkSQL1C7S3MfWw59Wvh97xei11H+16h8pPUSzJERIhERAREQEjvp31XjaWL+VNjTTtSSiqCkGAVSx9YuNSzHSSJECGvmGT2i3wF/fHzDJ7Rb4C/vkyxC7QweoRPaT/AAF/fLD/AKf09pN8Bf8AuSaohEWdIOppMScMflrU+wwOHwWVEHf7EEdobvle+nC2s8wdQqe0W+Av75M0QIa+YZPaLfAX98r8w6e0W+Av75MkQu0N/MOntFvgL++V+YhPaLfAX98mOINoc+YhPaLfAX98r8xKe0W+Av75MUQbQ78xKe0W+Av74+YlPaLfAX98mKINod+YpPaLfAX989Tox1QphMZRxZxjVOyLncNIKG3qTJ62+bW3r6cJJ0QbQoP9Pye0m/8Azr/3JevUEg/+yf4C/vk0RCIbHUOntFvgL++XjqKT2i3wF/fJhiF2jPoz1SjB4uhi1xzM1Jy26aIAYMjIwvv5XDGSZEQhERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQP//Z',
+          }} // replace with your image URL or local image
+          style={styles.image}
+        />
+        <Text>Syed Abdul Wahab</Text>
+        <Text>SP23-BSCS-0025</Text>
+        <View style={styles.buttonContainer}>
+          <Button title="Follow" onPress={() => alert('Followed!')} />
+          <Button title="Message" onPress={() => alert('Message sent!')} />
+        </View>
+      </View>
     </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  image: {
+    width: 120,
+    height: 120,
+    borderRadius: 100,
+  },
+  buttonContainer: {
+    marginTop: 20,
+    justifyContent: 'center',
+    gap: 10,
+    flexDirection: 'row',
+    width: '100%',
   },
 });
-
-export default App;
